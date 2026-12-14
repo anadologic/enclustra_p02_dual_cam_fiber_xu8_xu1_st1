@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 ANADOLOGIC
+# Node B: the two camera streams from the fibre on the DisplayPort monitor, started at
+# boot. The Mali kernel module is loaded by udev at boot; modprobe is here for a board that got the
+# module without a restart. Without a monitor at boot there is no /dev/fb0: the unit then starts
+# again every 5 s.
+[Unit]
+Description=Two camera streams from the fibre on the DisplayPort monitor
+Wants=p02-link-init.service
+After=p02-link-init.service
+
+[Service]
+ExecStartPre=-/sbin/modprobe mali
+ExecStart=/usr/bin/p02-rx-run.sh --stats 10
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

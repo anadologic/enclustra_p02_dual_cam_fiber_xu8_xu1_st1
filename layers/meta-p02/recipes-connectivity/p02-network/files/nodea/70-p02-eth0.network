@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 ANADOLOGIC
+# Node A, eth0 (GEM0): camera 1 through PoE switch 1, alone on this port.
+# Camera 1 has the persistent IP 192.168.10.2/24 (set once with arv-tool-0.8 network ...).
+# The IPv4 link-local address stays on as well, so that a camera that still has only its link-local
+# address can be found and configured here. Jumbo frames for GVSP.
+# Files 70-* sort before 80-wired.network (PetaLinux), so that file no longer applies to this port.
+[Match]
+Name=eth0
+
+[Link]
+MTUBytes=9000
+
+[Network]
+Address=192.168.10.1/24
+LinkLocalAddressing=ipv4
+IPv6AcceptRA=no

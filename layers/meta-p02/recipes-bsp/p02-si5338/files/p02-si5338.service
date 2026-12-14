@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 ANADOLOGIC
+# Programs the Si5338 clock generator of the ME-ST1 at every start (it has no clock
+# configuration of its own): 156.25 MHz for the SFP+ GT reference clock. RAM registers only, the
+# one-time-programmable NVM is never written.
+[Unit]
+Description=Si5338 set-up (SFP+ GT reference clock 156.25 MHz)
+DefaultDependencies=no
+After=systemd-modules-load.service
+Before=p02-link-init.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/p02-si5338 program
+
+[Install]
+WantedBy=multi-user.target

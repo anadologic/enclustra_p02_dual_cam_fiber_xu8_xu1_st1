@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 ANADOLOGIC
+/*
+ * Hardware 0.2 (video transport): the four frame DMAs and the three AXI GPIOs are
+ * programmed from user space through /dev/mem (p02-link and the other tools). Keep every
+ * Linux driver off these blocks. Labels: pl.dtsi (block design cell names,
+ * VIVADO_2024.1/common/bd/video_bd.tcl). This file belongs to the hardware release: a label that
+ * the bitstream does not have stops the device-tree build.
+ *
+ * Why every node, also the read-only version_reg: a Linux driver that runtime-suspends an idle
+ * device calls clk_disable() on its clock. gpio-xilinx did this with pl0_ref (pl_clk0) in release
+ * 0.1: with no other user the PS stopped the clock of the whole AXI-Lite control fabric and of the
+ * Aurora init_clk, and the next register read from Linux never completed (the CPU hung). The DMA
+ * nodes also name pl2_ref (pl_clk2, the data clock). With no PL driver at all, clk_ignore_unused
+ * (bootargs) leaves the PL clocks as the FSBL set them up.
+ *
+ * In addition, the fclk nodes below hold the PL clocks on: the AMD xilinx_fclk driver
+ * (drivers/staging/fclk, CONFIG_XILINX_FCLK=y) enables its clock at probe and only disables it
+ * when the driver is removed, so no other driver can stop it. Clock IDs from
+ * dt-bindings/clock/xlnx-zynqmp-clk.h: 71 = PL0_REF (pl_clk0, 100 MHz: AXI-Lite of the GPIOs and
+ * DMAs, Aurora init_clk), 73 = PL2_REF (pl_clk2, 200 MHz: data path, packet layer, p02_regs).
+ *
+ * The p02_regs block (0xA007_0000) has a node in pl.dtsi too, but no Linux driver matches it.
+ */
+/ {
+	fclk0: fclk0 {
+		compatible = "xlnx,fclk";
+		clocks = <&zynqmp_clk 71>;
+	};
+
+	fclk2: fclk2 {
+		compatible = "xlnx,fclk";
+		clocks = <&zynqmp_clk 73>;
+	};
+};
+
+&version_reg {
+	status = "disabled";
+};
+
+&link_ctrl {
+	status = "disabled";
+};
+
+&link_status {
+	status = "disabled";
+};
+
+&dma_tx0 {
+	status = "disabled";
+};
+
+&dma_tx1 {
+	status = "disabled";
+};
+
+&dma_rx0 {
+	status = "disabled";
+};
+
+&dma_rx1 {
+	status = "disabled";
+};

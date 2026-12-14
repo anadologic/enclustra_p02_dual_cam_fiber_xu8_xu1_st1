@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 ANADOLOGIC
+# Node A: the two cameras to the fibre, started at boot. The link service first (GT and
+# Aurora reset after the Si5338 set-up). p02-tx itself waits for the cameras and opens a camera
+# again when it stops, so the unit does not wait for the network.
+[Unit]
+Description=Two GigE Vision cameras to the video transport
+Wants=p02-link-init.service
+After=p02-link-init.service network.target
+
+[Service]
+ExecStart=/usr/bin/p02-tx --stats 10
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

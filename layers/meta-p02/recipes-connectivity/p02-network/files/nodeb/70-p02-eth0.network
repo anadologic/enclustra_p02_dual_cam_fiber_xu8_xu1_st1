@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 ANADOLOGIC
+# Node B, eth0 (GEM0): not used. Link-local address only, so that 80-wired.network
+# (PetaLinux) gives 192.168.2.10 to eth1 alone (with the same address on two ports the board cannot
+# answer the PC reliably).
+[Match]
+Name=eth0
+
+[Network]
+LinkLocalAddressing=ipv4
+IPv6AcceptRA=no

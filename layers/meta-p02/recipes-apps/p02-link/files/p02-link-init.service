@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 ANADOLOGIC
+# Brings up the SFP+ link (GT + Aurora reset sequence) once the Si5338 gives the GT
+# reference clock. The link may stay down (no partner yet): that is not a failure of this unit.
+[Unit]
+Description=Aurora link bring-up (GT + Aurora reset)
+Wants=p02-si5338.service
+After=p02-si5338.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/p02-link reset
+SuccessExitStatus=2
+
+[Install]
+WantedBy=multi-user.target

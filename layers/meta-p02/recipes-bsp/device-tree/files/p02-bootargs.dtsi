@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 ANADOLOGIC
+/*
+ * Kernel command line (both nodes). Included at the end of system-user.dtsi, so it
+ * replaces the bootargs that system-top.dts takes from meta-enclustra-baseboard (DEFAULT_BOOTARGS).
+ * cma=256M: the dma-buf CMA heap (/dev/dma_heap/reserved) for the DMA and frame buffers.
+ */
+/ {
+	chosen {
+		bootargs = "earlycon console=ttyPS0,115200 root=/dev/mmcblk1p2 rw rootfstype=ext4 rootwait clk_ignore_unused consoleblank=0 cma=256M panic=3";
+	};
+};
